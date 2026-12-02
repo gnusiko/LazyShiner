@@ -73,17 +73,17 @@ void control_tick(void){
             break;
         case STATE_HEATUP:{
             int16_t diff = sys.target_temp - sys.current_temp;
-            if(diff <= APPROACH_DELTA)
+            if(diff <= APPROACH_DELTA){
                 sys.state = STATE_WORK;
-            else    apply_heater_power(max_power);
+            }else{    apply_heater_power(max_power);}
             break;
         }
         case STATE_WORK:{
             int16_t diff = sys.target_temp - sys.current_temp;
-            if(diff <= 0)   apply_heater_power(0);
+            if(diff <= 0){   apply_heater_power(0);}
             else{
-                uint16_t calc_power = ((uint16_t)diff * max_power);
-                if(calc_power < 10) calc_power = 10;
+                uint16_t calc_power = ((uint16_t)diff * max_power) / APPROACH_DELTA;
+                if(calc_power < 10){ calc_power = 10;}
                 apply_heater_power((uint8_t)calc_power);
             }
             break;

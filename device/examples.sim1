@@ -2,7 +2,7 @@
 
 <item itemtype="Hd44780" CircId="Hd44780-2" mainComp="false" Show_id="true" Show_Val="false" Pos="-308,-172" rotation="0" hflip="1" vflip="1" label="Hd44780-2" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" />
 
-<item itemtype="DS18B20" CircId="DS18B20-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-60,240" rotation="0" hflip="1" vflip="1" label="DS18B20-3" idLabPos="-24,-28" labelrot="0" valLabPos="-16,20" valLabRot="0" ROM="28 D6 3F 6C 3A 00 00 B5 " Temp="13 °C" TempInc="1 °C" />
+<item itemtype="DS18B20" CircId="DS18B20-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-60,240" rotation="0" hflip="1" vflip="1" label="DS18B20-3" idLabPos="-24,-28" labelrot="0" valLabPos="-16,20" valLabRot="0" ROM="28 D6 3F 6C 3A 00 00 B5 " Temp="72 °C" TempInc="1 °C" />
 
 <item itemtype="MCU" CircId="mega8-4" mainComp="false" Show_id="true" Show_Val="false" Pos="-88,-8" rotation="0" hflip="1" vflip="1" label="mega8-4" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Frequency="1e+06 Hz" Program="../firmware/firmware.hex" Auto_Load="true" saveEepr="false" Logic_Symbol="false" Rst_enabled="false" Ext_Osc="false" Wdt_enabled="false" MainMcu="true" SerialMon="-1" />
 

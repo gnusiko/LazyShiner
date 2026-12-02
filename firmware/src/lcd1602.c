@@ -70,11 +70,15 @@ static void lcd_print_temp(int16_t temp_deci){
 }
 
 static void lcd_print_pct(uint8_t pct){
-    uint8_t hund = (pct / 100) % 10;
-    uint8_t deci = (pct / 10) % 10;
+/*    lcd_send_byte((pct >= 100) ? '1' : ' ', 1);
+    lcd_send_byte((pct >= 10) ? ('0' + (pct/10)%10): ' ', 1);
+    lcd_send_byte('0' + (pct % 10), 1);
+*/
+    if(pct >= 100)      lcd_send_byte('1', 1);
+    else                lcd_send_byte(' ', 1);
+    uint8_t tens = pct / 10;
     uint8_t onec = pct % 10;
-    lcd_send_byte(hund ? ('0' + hund) : ' ', 1);
-    lcd_send_byte(deci ? ('0' + deci) : ' ', 1);
+    lcd_send_byte('0' + tens, 1);
     lcd_send_byte('0' + onec, 1);
 }
 
