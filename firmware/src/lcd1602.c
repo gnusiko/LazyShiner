@@ -76,10 +76,10 @@ static void lcd_print_pct(uint8_t pct){
 */
     if(pct >= 100)      lcd_send_byte('1', 1);
     else                lcd_send_byte(' ', 1);
-    uint8_t tens = pct / 10;
-    uint8_t onec = pct % 10;
-    lcd_send_byte('0' + tens, 1);
-    lcd_send_byte('0' + onec, 1);
+    uint8_t fig = (pct / 10) %10;
+    lcd_send_byte('0' + fig, 1);
+    fig = pct % 10;
+    lcd_send_byte('0' + fig, 1);
 }
 
 void lcd_render_status(const SystemStatus *st){
