@@ -28,9 +28,13 @@ void control_update_temp(int16_t temp_deci){
 }
 
 void control_set_target_temp(int16_t temp_deci){
-    if(temp_deci >= 200 && temp_deci <= 950){
-        sys.target_temp = temp_deci;
+    if(temp_deci < 200){
+        temp_deci = 200;
     }
+    else if(temp_deci > 950){
+        temp_deci = 950;
+    }
+    sys.target_temp = temp_deci;
 }
 
 void control_set_profile(ProfileType profile){
