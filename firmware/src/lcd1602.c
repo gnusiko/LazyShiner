@@ -3,6 +3,7 @@
 #include "lcd1602.h"
 #include "config.h"
 #include "ds18b20.h"
+#include "control.h"    
 
 void lcd_send_nibble(uint8_t nibble){
     LCD_PORT = (LCD_PORT & 0x0F) | (nibble & 0xF0);
@@ -91,7 +92,9 @@ void lcd_render_status(const SystemStatus *st){
     lcd_print("C");
 
     lcd_set_cursor(1, 0);
-    lcd_print((st->profile == PROFILE_6L) ? " 6L" : "20L");
+    const ProfileConfig *cfg = control_get_active_profile();
+    lcd_print(cfg->name);
+    lcd_print(" ");
 
     switch(st->state){
         case STATE_IDLE:    lcd_print("IDLE "); break;

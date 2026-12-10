@@ -37,8 +37,7 @@ int main(){
             control_set_target_temp(st->target_temp - 5);
         }
         else if(btn == BTN_EVENT_PROFILE){
-            ProfileType next = (st->profile == PROFILE_6L) ? PROFILE_20L : PROFILE_6L;
-            control_set_profile(next);
+            control_next_profile();
         }
         
         if(tick_ms >= 1000){

@@ -1,8 +1,8 @@
 #include "buttons.h"
 #include "config.h"
 void buttons_init(void){
-    BTN_DDR &= ((1 << BTN_START) | (1 << BTN_DOWN) | (1 << BTN_UP));
-    BTN_PORT |= (1 << BTN_START) | (1 << BTN_DOWN) | (1 << BTN_UP);
+    BTN_DDR &= ((1 << BTN_START) | (1 << BTN_DOWN) | (1 << BTN_UP) | (1 << BTN_PROFIL));
+    BTN_PORT |= (1 << BTN_START) | (1 << BTN_DOWN) | (1 << BTN_UP) | (1 << BTN_PROFIL);
 }
 
 ButtonEvent buttons_poll(void){
@@ -11,8 +11,7 @@ ButtonEvent buttons_poll(void){
 
     ButtonEvent event = BTN_EVENT_NONE;
 
-    uint8_t both_mask = (1 << BTN_UP) | (1 << BTN_DOWN);
-    if(((curr_state & both_mask) == 0) && ((pref_state & both_mask) != 0)){
+    if(!(curr_state &(1 << BTN_PROFIL)) && (pref_state & (1 << BTN_PROFIL))){
         event = BTN_EVENT_PROFILE;
     }
     else if (!(curr_state & (1 << BTN_START)) && (pref_state & (1 << BTN_START))){

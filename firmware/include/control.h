@@ -13,7 +13,9 @@ typedef enum{
 
 typedef enum{
     PROFILE_6L = 0,
-    PROFILE_20L
+    PROFILE_20L,
+    PROFILE_YEAST,
+    PROFILE_COUNT
 }ProfileType;
 
 typedef enum{
@@ -23,12 +25,22 @@ typedef enum{
 }ErrorCode;
 
 typedef struct{
-    SystemState     state;
-    ProfileType     profile;
-    ErrorCode       error;
-    int16_t         current_temp;
-    int16_t         target_temp;
-    uint8_t         power_pct;
+    const char *name;
+    int16_t     default_temp;
+    int16_t     min_temp;
+    int16_t     max_temp;
+    int16_t     max_sefe_temp;
+    uint8_t     max_power;
+    int16_t     approach_delta;
+}ProfileConfig;
+
+typedef struct{
+    SystemState state;
+    ProfileType profile;
+    ErrorCode   error;
+    int16_t     current_temp;
+    int16_t     target_temp;
+    uint8_t     power_pct;
 }SystemStatus;
 
 void control_init(void);
@@ -37,9 +49,10 @@ void control_tick(void);
 
 void control_update_temp(int16_t temp_deci);
 void control_set_target_temp(int16_t temp_deci);
-void control_set_profile(ProfileType profile);
+void control_next_profile(void);
 void control_start_stop(void);
 
-const SystemStatus* control_get_status(void);
+const SystemStatus *control_get_status(void);
+const ProfileConfig *control_get_active_profile(void);
 
 #endif // CONTROL_H

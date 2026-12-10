@@ -2,9 +2,13 @@
 #include "ds18b20.h"
 #include <avr/io.h>
 
-#define MAX_SAFE_TEMP       980
-#define APPROACH_DELTA      30
 #define PWM_TOP_VALUE       3904
+
+static const ProfileConfig profiles[PROFILE_COUNT]={
+    {"06L", 785, 200, 950, 980, 60,  30},
+    {"20L", 785, 200, 950, 980, 100, 30},
+    {"YST", 300, 200, 360, 380, 15,  20}
+};
 
 static SystemStatus sys;
 
@@ -14,12 +18,19 @@ static void apply_heater_power(uint8_t persent){
     OCR1A = ((uint32_t)PWM_TOP_VALUE * persent) / 100;
 }
 
+static void apply_profile(ProfileType p){
+    if(p >= PROFILE_COUNT){
+        p = PROFILE_6L;
+    }
+    sys.profile = p;
+    sys.target_temp = profiles[p].default_temp;
+}
+
 void control_init(void){
     sys.state = STATE_IDLE;
-    sys.profile = PROFILE_6L;
     sys.error = ERR_NONE;
     sys.current_temp = 0;
-    sys.target_temp = 785;
+    apply_profile(PROFILE_6L);
     apply_heater_power(0);
 }
 
@@ -28,17 +39,24 @@ void control_update_temp(int16_t temp_deci){
 }
 
 void control_set_target_temp(int16_t temp_deci){
-    if(temp_deci < 200){
-        temp_deci = 200;
+    const ProfileConfig *cfg = &profiles[sys.profile];
+
+    if(temp_deci < cfg->min_temp){
+        sys.target_temp = cfg->min_temp;
     }
-    else if(temp_deci > 950){
-        temp_deci = 950;
+    else if (temp_deci > cfg->max_temp){
+        sys.target_temp = cfg->max_temp;
     }
-    sys.target_temp = temp_deci;
+    else{
+        sys.target_temp = temp_deci;
+    }
 }
 
-void control_set_profile(ProfileType profile){
-    if(sys.state == STATE_IDLE)  sys.profile = profile;
+void control_next_profile(void){
+    if(sys.state == STATE_IDLE){
+        ProfileType next = (sys.profile + 1) % PROFILE_COUNT;
+        apply_profile(next);
+    }
 }
 
 void control_start_stop(void){
@@ -57,45 +75,55 @@ void control_start_stop(void){
 }
 
 void control_tick(void){
+    const ProfileConfig *cfg = &profiles[sys.profile];
     if(sys.state == STATE_HEATUP || sys.state == STATE_WORK){
         if(sys.current_temp == DS18B20_ERROR){
             sys.error = ERR_SENSOR_LOST;
             sys.state = STATE_ALARM;
         }
-        else if(sys.current_temp >= MAX_SAFE_TEMP){
+        else if(sys.current_temp >= cfg->max_sefe_temp){
             sys.error = ERR_OVERHEAT;
             sys.state = STATE_ALARM;
         }
     }
-    uint8_t max_power = (sys.profile = PROFILE_6L) ? 60 : 100;
 
-    switch (sys.state){
-    
-        case STATE_IDLE:
-        case STATE_ALARM:
-            apply_heater_power(0);
-            break;
-        case STATE_HEATUP:{
-            int16_t diff = sys.target_temp - sys.current_temp;
-            if(diff <= APPROACH_DELTA){
-                sys.state = STATE_WORK;
-            }else{    apply_heater_power(max_power);}
-            break;
-        }
-        case STATE_WORK:{
-            int16_t diff = sys.target_temp - sys.current_temp;
-            if(diff <= 0){   apply_heater_power(0);}
-            else{
-                uint16_t calc_power = ((uint16_t)diff * max_power) / APPROACH_DELTA;
-                if(calc_power < 10){ calc_power = 10;}
-                apply_heater_power((uint8_t)calc_power);
+    switch (sys.state) {
+            case STATE_IDLE:
+            case STATE_ALARM:
+                apply_heater_power(0);
+                break;
+
+            case STATE_HEATUP: {
+                int16_t diff = sys.target_temp - sys.current_temp;
+                if (diff <= cfg->approach_delta) {
+                    sys.state = STATE_WORK;
+                } else {
+                    apply_heater_power(cfg->max_power);
+                }
+                break;
             }
-            break;
-        }
+
+            case STATE_WORK: {
+                int16_t diff = sys.target_temp - sys.current_temp;
+                if (diff <= 0) {
+                    apply_heater_power(0);
+                } else {
+                    uint16_t calc_power = ((uint16_t)diff * cfg->max_power) / cfg->approach_delta;
+                    uint8_t min_pwr = (cfg->max_power < 10) ? cfg->max_power : 10;
+                    if (calc_power < min_pwr) {
+                        calc_power = min_pwr;
+                    }
+                    apply_heater_power((uint8_t)calc_power);
+                }
+                break;
+            }
     }
 
 }
 
-const SystemStatus* control_get_status(void){
+const SystemStatus *control_get_status(void){
     return &sys;
+}
+const ProfileConfig *control_get_active_profile(void){
+    return &profiles[sys.profile];
 }

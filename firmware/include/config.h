@@ -23,5 +23,6 @@
 #define BTN_START       PC0
 #define BTN_DOWN        PC1
 #define BTN_UP          PC2
+#define BTN_PROFIL      PC3
 
 #endif  // CONFIG_H
