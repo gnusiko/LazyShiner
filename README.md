@@ -34,13 +34,24 @@ YST      Yeast Rehydration     30 °C (adjustable)        Gentle warming for yea
 MAS      Malt Saccharification 64 °C (adjustable)        Maintains mashing temperature for enzymatic starch conversion.
 
 
+Controls
+
+Mode Button: Cycles through 6L, 20L, YST, 
+and MAS (active only before starting).
+Start / Stop Button: Starts or stops the 
+selected heating program.
+Up / Down Buttons: Adjusts the target 
+temperature setpoint during operation.
+
+
+
 Hardware Components
                         Component                            Description / Model
                         Microcontroller                Microchip ATmega8 (DIP-28 or TQFP-32)
                         Temperature Sensor             Dallas DS18B20 (1-Wire)
                         Display                        LCD 1602 (16x2, HD44780 controller, 4-bit mode)
                         Actuator                       Solid-State Relay (SSR, e.g., SSR-40DA)
-                        Controls                       4 tactile push buttons
+                        Controls                       4 tactile push buttons (Mode, Start/Stop, Up, Down)
 
 
 MCU Configuration
