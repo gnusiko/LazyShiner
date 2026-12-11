@@ -1,29 +1,48 @@
 #include "config.h"
 #include <avr/io.h>
-#include <util/delay.h>
+#include <avr/interrupt.h>
 #include "buttons.h"
 #include "lcd1602.h"
 #include "ds18b20.h"
 #include "control.h"
 
-void timer_init(void){
+static volatile uint8_t sys_tick_flag = 0;
+
+ISR(TIMER0_OVF_vect){
+    sys_tick_flag = 1;
+}
+
+static void timer0_systick_init(void){
+    TCCR0 = (1 << CS00) | (1 << CS01);
+    TIMSK |= (1 << TOIE0);
+}
+
+static void pwm_heater_init(void){
     HEATER_DDR = (1 << HEATER_BIT);
     TCCR1A = (1 << COM1A1) | (1 << WGM11);
     TCCR1B = (1 << WGM12) | (1 << WGM13) | (1 << CS10) | (1 << CS12);
     ICR1 = 3904;
-    OCR1A = 3600;
+    OCR1A = 0;
 }
 
 int main(){
-    timer_init();
+    pwm_heater_init();
+    timer0_systick_init();
     lcd_init();
     control_init();
     buttons_init();
 
-    ds18b20_start_conversion();
-    uint16_t tick_ms = 0;
+    sei();
 
+    ds18b20_start_conversion();
+    uint8_t tick_cnt = 0;
     while(1){
+        if(!sys_tick_flag){
+            continue;
+        }
+        sys_tick_flag = 0;
+        tick_cnt++;
+
         ButtonEvent btn = buttons_poll();
         const SystemStatus *st = control_get_status();
 
@@ -40,19 +59,18 @@ int main(){
             control_next_profile();
         }
         
-        if(tick_ms >= 1000){
-            tick_ms = 0;
+        if((tick_cnt % 12) == 0){
+            lcd_render_status(control_get_status());
+        }
+        
+        if(tick_cnt >= 61){
+            tick_cnt = 0;
             int16_t temp = ds18b20_read_temp();
             control_update_temp(temp);
             control_tick();
 
             ds18b20_start_conversion();
         }
-        if((tick_ms % 200) == 0){
-            lcd_render_status(control_get_status());
-        }
-        _delay_ms(20);
-        tick_ms += 20;
     }
 }
 

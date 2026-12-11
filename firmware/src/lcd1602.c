@@ -52,8 +52,8 @@ void lcd_clear(void){
 }
 
 static void lcd_print_temp(int16_t temp_deci){
-    if(temp_deci == DS18B20_ERROR){
-        lcd_print("ERR");
+    if(temp_deci <= DS18B20_ERR_CRC){
+        lcd_print("ERR ");
         return;
     }
     if(temp_deci < 0){
@@ -101,9 +101,10 @@ void lcd_render_status(const SystemStatus *st){
         case STATE_HEATUP:  lcd_print("HEAT "); break;
         case STATE_WORK:    lcd_print("WORK "); break;
         case STATE_ALARM:
-            if(st->error == ERR_SENSOR_LOST)    lcd_print("ERR:SENS");
-            else lcd_print("ERR:OVER");
-            return;
+            lcd_set_cursor(1, 0);
+            if(st->error == ERR_SENSOR_LOST)    lcd_print("ERR:SENS ");
+            else lcd_print("ERR:OVER ");
+            break;
     }
     lcd_print("P:");
     lcd_print_pct(st->power_pct);

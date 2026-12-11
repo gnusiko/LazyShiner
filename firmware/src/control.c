@@ -7,7 +7,8 @@
 static const ProfileConfig profiles[PROFILE_COUNT]={
     {"06L", 785, 200, 950, 980, 60,  30},
     {"20L", 785, 200, 950, 980, 100, 30},
-    {"YST", 300, 200, 360, 380, 15,  20}
+    {"YST", 300, 200, 360, 380, 15,  40},
+    {"MAS", 640, 200, 670, 690, 40,  30}
 };
 
 static SystemStatus sys;
@@ -75,13 +76,28 @@ void control_start_stop(void){
 }
 
 void control_tick(void){
+    static uint8_t err_cnt = 0;
     const ProfileConfig *cfg = &profiles[sys.profile];
     if(sys.state == STATE_HEATUP || sys.state == STATE_WORK){
-        if(sys.current_temp == DS18B20_ERROR){
-            sys.error = ERR_SENSOR_LOST;
-            sys.state = STATE_ALARM;
+        if(sys.current_temp == DS18B20_ERR_NO_DEV){
+            err_cnt++;
+            if(err_cnt >= 2){
+                sys.error = ERR_SENSOR_LOST;
+                sys.state = STATE_ALARM;
+            }
         }
-        else if(sys.current_temp >= cfg->max_sefe_temp){
+        else if(sys.current_temp == DS18B20_ERR_CRC){
+            err_cnt++;
+            if(err_cnt >= 5){
+                sys.error = ERR_SENSOR_CRC;
+                sys.state = STATE_ALARM;
+            }
+            return;
+        }
+        else{
+            err_cnt = 0;
+        }   
+        if(sys.current_temp >= cfg->max_alarm_temp){
             sys.error = ERR_OVERHEAT;
             sys.state = STATE_ALARM;
         }
@@ -89,8 +105,11 @@ void control_tick(void){
 
     switch (sys.state) {
             case STATE_IDLE:
+                apply_heater_power(0);
+                break;
             case STATE_ALARM:
                 apply_heater_power(0);
+                
                 break;
 
             case STATE_HEATUP: {

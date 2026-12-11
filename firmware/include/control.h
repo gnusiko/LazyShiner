@@ -15,12 +15,14 @@ typedef enum{
     PROFILE_6L = 0,
     PROFILE_20L,
     PROFILE_YEAST,
+    PROFILE_MASH,
     PROFILE_COUNT
 }ProfileType;
 
 typedef enum{
     ERR_NONE = 0,
     ERR_SENSOR_LOST,
+    ERR_SENSOR_CRC,
     ERR_OVERHEAT
 }ErrorCode;
 
@@ -29,7 +31,7 @@ typedef struct{
     int16_t     default_temp;
     int16_t     min_temp;
     int16_t     max_temp;
-    int16_t     max_sefe_temp;
+    int16_t     max_alarm_temp;
     uint8_t     max_power;
     int16_t     approach_delta;
 }ProfileConfig;
