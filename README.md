@@ -5,11 +5,33 @@ Firmware written in C for automating the home distillation process. The system m
 
 Features
 
-Real-time Temperature Monitoring: Accurate temperature reading using a DS18B20 1-Wire digital sensor.
-Heater Power Control: Smooth or threshold-based switching of an electric heater via a Solid-State Relay (SSR).
-Visual Interface: Clear display of current temperature, target setpoints, and operating mode on a 16x2 character LCD (HD44780).
-Operating Modes & Profiles: [Describe your modes here, e.g., Heating / Heads / Body / Tails or PID/Thermostat control].
-Hardware Simulation: Includes a ready-to-run SimulIDE circuit file for testing without physical hardware.
+Multiple Operating Modes: Pre-configured profiles for different batch 
+volumes and preparation stages (6L wash, 20L wash, yeast starter, and malt mashing).
+Mode Lock During Operation: Operating modes can only be selected before 
+pressing the Start/Stop button to prevent accidental switching during a run.
+Live Temperature Adjustment: Target temperature can be fine-tuned on the fly 
+using the Up and Down buttons while the program is running.
+Real-time Temperature Monitoring: Accurate temperature 
+reading via a DS18B20 1-Wire digital sensor.
+Heater Power Control: Mode-specific heating element control 
+via a Solid-State Relay (SSR).
+Visual Interface: Displays current temperature, target setpoint, 
+and active mode on a 16x2 character LCD (HD44780).
+Hardware Simulation: Includes a ready-to-run SimulIDE project 
+file showing the complete pinout and wiring diagram.
+
+Operating Modes
+
+Mode          Name            Target Temp/Behavior            Description
+6L        6L Wash DistillationVolume-tuned heating      Heating profile optimized for a 6-liter wash batch.
+
+
+20L      20L Wash DistillationVolume-tuned heating      Heating profile optimized for a 20-liter wash batch.
+
+
+YST      Yeast Rehydration     30 °C (adjustable)        Gentle warming for yeast activation. Note: Place the DS18B20 sensor                                                             directly on the yeast container or near/on the hot plate surface for                                                            accurate control.
+
+MAS      Malt Saccharification 64 °C (adjustable)        Maintains mashing temperature for enzymatic starch conversion.
 
 
 Hardware Components
