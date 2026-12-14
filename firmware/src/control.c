@@ -3,13 +3,23 @@
 #include <avr/io.h>
 
 #define PWM_TOP_VALUE       3904
+#define EEPROM_MAGIC        0x5AA5
 
 static const ProfileConfig profiles[PROFILE_COUNT]={
     {"06L", 785, 200, 950, 980, 60,  30},
     {"20L", 785, 200, 950, 980, 100, 30},
     {"YST", 300, 200, 360, 380, 15,  40},
-    {"MAS", 640, 200, 670, 690, 40,  30}
+    {"MAS", 640, 200, 670, 690, 40,  30},
+    {"CAL", 1000, 1000, 1000, 1060, 60, 0}
 };
+
+typedef struct{
+    uint16_t magic;
+    uint8_t profile;
+    int16_t temp_offset;
+}EepromSettings;
+
+static EepromSettings EEMEM ee_settings;
 
 static SystemStatus sys;
 
@@ -27,16 +37,58 @@ static void apply_profile(ProfileType p){
     sys.target_temp = profiles[p].default_temp;
 }
 
+static void save_settings_to_eeprom(void){
+    EepromSettings tmp;
+    tmp.magic = EEPROM_MAGIC;
+    tmp.profile = (uint8_t)sys.profile;
+    tmp.temp_offset = sys.temp_offset;
+    eeprom_update_block(&tmp, &ee_settings, sizeof(EepromSettings));
+}
+
+static void load_settings_from_eeprom(void) {
+    eeprom_busy_wait();
+    uint16_t magic = eeprom_read_word(&ee_settings.magic);
+    uint8_t  prof  = eeprom_read_byte(&ee_settings.profile);
+    int16_t  offs  = (int16_t)eeprom_read_word((uint16_t*)&ee_settings.temp_offset);
+
+    if (magic != EEPROM_MAGIC || prof >= PROFILE_COUNT) {
+        sys.temp_offset = 0;
+        apply_profile(PROFILE_6L);
+        save_settings_to_eeprom();
+    } else {
+        sys.temp_offset = offs;
+        apply_profile((ProfileType)prof);
+    }
+}
+
+
 void control_init(void){
     sys.state = STATE_IDLE;
     sys.error = ERR_NONE;
     sys.current_temp = 0;
-    apply_profile(PROFILE_6L);
+    load_settings_from_eeprom();
     apply_heater_power(0);
 }
 
-void control_update_temp(int16_t temp_deci){
-    sys.current_temp = temp_deci;
+void control_update_temp(int16_t raw_temp){
+    if(raw_temp <= DS18B20_ERR_CRC){
+        sys.current_temp = raw_temp;
+    }
+    else{
+        sys.current_temp = raw_temp + sys.temp_offset;
+    }
+}
+
+void control_calibrate_boiling(void){
+    if(sys.current_temp > DS18B20_ERR_CRC){
+        int16_t raw_temp = sys.current_temp - sys.temp_offset;
+        int16_t new_offset = 1000 - raw_temp;
+        if(new_offset >= -100 && new_offset <= 100){
+            sys.temp_offset = new_offset;
+            sys.current_temp = 1000;
+            save_settings_to_eeprom();
+        }
+    }
 }
 
 void control_set_target_temp(int16_t temp_deci){
@@ -67,9 +119,15 @@ void control_start_stop(void){
         apply_heater_power(0);
     }
     else if(sys.state == STATE_IDLE){
+        if(sys.profile != PROFILE_CALIB){
+            save_settings_to_eeprom();
+        }
         sys.state = STATE_HEATUP;
     }
     else{
+        if(sys.profile == PROFILE_CALIB){
+            control_calibrate_boiling();
+        }
         sys.state = STATE_IDLE;
         apply_heater_power(0);
     }
@@ -113,6 +171,9 @@ void control_tick(void){
                 break;
 
             case STATE_HEATUP: {
+                if(sys.profile == PROFILE_CALIB){
+                    apply_heater_power(cfg->max_power);
+                }
                 int16_t diff = sys.target_temp - sys.current_temp;
                 if (diff <= cfg->approach_delta) {
                     sys.state = STATE_WORK;

@@ -60,11 +60,13 @@ static void lcd_print_temp(int16_t temp_deci){
         lcd_send_byte('-', 1);
         temp_deci = -temp_deci;
     }
+    uint8_t hundreds = (temp_deci / 1000) %10;
     uint8_t tens = (temp_deci / 100) % 10;
     uint8_t ones = (temp_deci / 10) % 10;
     uint8_t deci = temp_deci % 10;
 
-    lcd_send_byte(tens ? ('0' + tens) : ' ', 1);
+    lcd_send_byte(hundreds ? ('0' + hundreds) : ' ', 1);
+    lcd_send_byte((hundreds || tens) ? ('0' + tens) : ' ', 1);
     lcd_send_byte('0' + ones, 1);
     lcd_send_byte('.', 1);
     lcd_send_byte('0' + deci, 1);

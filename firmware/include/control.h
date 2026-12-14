@@ -3,6 +3,8 @@
 #define CONTROL_H
 
 #include <stdint.h>
+#include <avr/eeprom.h>
+
 
 typedef enum{
     STATE_IDLE = 0,
@@ -16,6 +18,7 @@ typedef enum{
     PROFILE_20L,
     PROFILE_YEAST,
     PROFILE_MASH,
+    PROFILE_CALIB,
     PROFILE_COUNT
 }ProfileType;
 
@@ -42,14 +45,17 @@ typedef struct{
     ErrorCode   error;
     int16_t     current_temp;
     int16_t     target_temp;
+    int16_t     temp_offset;
     uint8_t     power_pct;
 }SystemStatus;
+
 
 void control_init(void);
 
 void control_tick(void);
 
 void control_update_temp(int16_t temp_deci);
+void control_calibrate_boiling(void);
 void control_set_target_temp(int16_t temp_deci);
 void control_next_profile(void);
 void control_start_stop(void);
