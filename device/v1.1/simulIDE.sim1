@@ -2,7 +2,7 @@
 
 <item itemtype="Hd44780" CircId="Hd44780-2" mainComp="false" Show_id="true" Show_Val="false" Pos="-308,-172" rotation="0" hflip="1" vflip="1" label="Hd44780-2" idLabPos="70,-82" labelrot="0" valLabPos="-16,20" valLabRot="0" Rows="2" Cols="16" />
 
-<item itemtype="DS18B20" CircId="DS18B20-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-56,240" rotation="0" hflip="1" vflip="1" label="DS18B20-3" idLabPos="-24,-28" labelrot="0" valLabPos="-16,20" valLabRot="0" ROM="28 D6 3F 6C 3A 00 00 B5 " Temp="97 °C" TempInc="1 °C" />
+<item itemtype="DS18B20" CircId="DS18B20-3" mainComp="false" Show_id="false" Show_Val="false" Pos="-56,240" rotation="0" hflip="1" vflip="1" label="DS18B20-3" idLabPos="-24,-28" labelrot="0" valLabPos="-16,20" valLabRot="0" ROM="28 D6 3F 6C 3A 00 00 B5 " Temp="29 °C" TempInc="1 °C" />
 
 <item itemtype="MCU" CircId="mega8-4" mainComp="false" Show_id="true" Show_Val="false" Pos="-104,36" rotation="0" hflip="1" vflip="-1" label="mega8-4" idLabPos="0,-20" labelrot="0" valLabPos="-16,20" valLabRot="0" Frequency="1e+06 Hz" Program="../firmware/firmware.hex" Auto_Load="true" saveEepr="false" Logic_Symbol="false" Rst_enabled="true" Ext_Osc="false" Wdt_enabled="false" MainMcu="true" SerialMon="-1" />
 
@@ -14,17 +14,17 @@
 
 <item itemtype="Ground" CircId="Ground-15" mainComp="false" Show_id="false" Show_Val="false" Pos="56,112" rotation="0" hflip="1" vflip="1" label="Ground-15" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
 
-<item itemtype="Push" CircId="Push-16" mainComp="false" Show_id="false" Show_Val="false" Pos="-12,64" rotation="0" hflip="1" vflip="1" label="Push-16" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+<item itemtype="Push" CircId="Push-16" mainComp="false" Show_id="true" Show_Val="false" Pos="-12,76" rotation="0" hflip="1" vflip="1" label="start" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" Key="s" />
 
-<item itemtype="Push" CircId="Push-17" mainComp="false" Show_id="false" Show_Val="false" Pos="32,36" rotation="0" hflip="1" vflip="1" label="Push-17" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+<item itemtype="Push" CircId="Push-17" mainComp="false" Show_id="true" Show_Val="false" Pos="32,40" rotation="0" hflip="1" vflip="1" label="down" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" Key="d" />
 
-<item itemtype="Push" CircId="Push-19" mainComp="false" Show_id="false" Show_Val="false" Pos="-20,24" rotation="0" hflip="1" vflip="1" label="Push-19" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+<item itemtype="Push" CircId="Push-19" mainComp="false" Show_id="true" Show_Val="false" Pos="32,-4" rotation="0" hflip="1" vflip="1" label="up" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" Key="u" />
 
-<item itemtype="Push" CircId="Push-21" mainComp="false" Show_id="false" Show_Val="false" Pos="-8,108" rotation="0" hflip="1" vflip="1" label="Push-21" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+<item itemtype="Push" CircId="Push-21" mainComp="false" Show_id="true" Show_Val="false" Pos="-8,128" rotation="0" hflip="1" vflip="1" label="profil" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" Key="p" />
 
 <item itemtype="Ground" CircId="Ground-25" mainComp="false" Show_id="false" Show_Val="false" Pos="-224,60" rotation="0" hflip="1" vflip="1" label="Ground-25" idLabPos="-16,8" labelrot="0" valLabPos="-16,20" valLabRot="0" />
 
-<item itemtype="Push" CircId="Push-26" mainComp="false" Show_id="false" Show_Val="false" Pos="-192,28" rotation="0" hflip="1" vflip="1" label="Push-26" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
+<item itemtype="Push" CircId="Push-26" mainComp="false" Show_id="false" Show_Val="false" Pos="-204,40" rotation="0" hflip="1" vflip="1" label="Push-26" idLabPos="-16,-24" labelrot="0" valLabPos="-16,20" valLabRot="0" Norm_Close="false" Poles="1" />
 
 <item itemtype="Fixed Voltage" CircId="Fixed Voltage-27" mainComp="false" Show_id="false" Show_Val="false" Pos="-408,76" rotation="0" hflip="1" vflip="1" label="Fixed Voltage-27" idLabPos="-64,-24" labelrot="0" valLabPos="-16,8" valLabRot="0" Voltage="5 V" Out="true" />
 
@@ -41,8 +41,6 @@
 <item itemtype="Node" CircId="Node-30" mainComp="false" Pos="-152,28" />
 
 <item itemtype="Connector" uid="Connector-5" startpinid="Fixed Voltage-5-outnod" endpinid="Resistor-6-lPin" pointList="-188,108,-180,108" />
-
-<item itemtype="Connector" uid="Connector-23" startpinid="Node-12-1" endpinid="mega8-4-PORTB0" pointList="-136,108,-136,-76,-112,-76" />
 
 <item itemtype="Connector" uid="Connector-24" startpinid="DS18B20-3-inPin" endpinid="Node-12-0" pointList="-92,248,-136,248,-136,108" />
 
@@ -62,36 +60,38 @@
 
 <item itemtype="Connector" uid="Connector-32" startpinid="Ground-13-Gnd" endpinid="Hd44780-2-PinRW" pointList="-304,-100,-284,-100,-284,-164" />
 
-<item itemtype="Connector" uid="Connector-33" startpinid="mega8-4-PORTC0" endpinid="Push-16-pinP0" pointList="-64,-12,-36,-12,-36,64,-28,64" />
+<item itemtype="Connector" uid="Connector-33" startpinid="mega8-4-PORTC0" endpinid="Push-16-pinP0" pointList="-64,-12,-36,-12,-36,76,-28,76" />
 
-<item itemtype="Connector" uid="Connector-35" startpinid="mega8-4-PORTC1" endpinid="Push-17-pinP0" pointList="-64,-4,8,-4,8,36,16,36" />
+<item itemtype="Connector" uid="Connector-35" startpinid="mega8-4-PORTC1" endpinid="Push-17-pinP0" pointList="-64,-4,8,-4,8,40,16,40" />
 
-<item itemtype="Connector" uid="Connector-37" startpinid="Push-16-switch0pinN" endpinid="Node-18-0" pointList="4,64,56,64,56,60" />
+<item itemtype="Connector" uid="Connector-37" startpinid="Push-16-switch0pinN" endpinid="Node-18-0" pointList="4,76,56,76,56,60" />
 
-<item itemtype="Connector" uid="Connector-40" startpinid="Push-19-switch0pinN" endpinid="Node-20-1" pointList="-4,24,56,24,56,36" />
+<item itemtype="Connector" uid="Connector-40" startpinid="Push-19-switch0pinN" endpinid="Node-20-1" pointList="48,-4,56,-4,56,36" />
 
-<item itemtype="Connector" uid="Connector-41" startpinid="Push-17-switch0pinN" endpinid="Node-20-0" pointList="48,36,56,36" />
+<item itemtype="Connector" uid="Connector-41" startpinid="Push-17-switch0pinN" endpinid="Node-20-0" pointList="48,40,56,40,56,36" />
 
 <item itemtype="Connector" uid="Connector-42" startpinid="Node-20-2" endpinid="Node-18-1" pointList="56,36,56,60" />
 
-<item itemtype="Connector" uid="Connector-50" startpinid="mega8-4-PORTC2" endpinid="Push-19-pinP0" pointList="-64,4,-60,4,-60,24,-36,24" />
+<item itemtype="Connector" uid="Connector-50" startpinid="mega8-4-PORTC2" endpinid="Push-19-pinP0" pointList="-64,4,16,4,16,-4" />
 
-<item itemtype="Connector" uid="Connector-51" startpinid="Push-21-pinP0" endpinid="mega8-4-PORTC3" pointList="-24,108,-64,108,-64,12" />
-
-<item itemtype="Connector" uid="Connector-52" startpinid="Push-21-switch0pinN" endpinid="Node-24-1" pointList="8,108,80,108,80,64,56,64" />
+<item itemtype="Connector" uid="Connector-52" startpinid="Push-21-switch0pinN" endpinid="Node-24-1" pointList="8,128,8,64,56,64" />
 
 <item itemtype="Connector" uid="Connector-53" startpinid="Node-18-2" endpinid="Node-24-0" pointList="56,60,56,64" />
 
 <item itemtype="Connector" uid="Connector-54" startpinid="Node-24-2" endpinid="Ground-15-Gnd" pointList="56,64,56,96" />
 
-<item itemtype="Connector" uid="Connector-56" startpinid="Push-26-pinP0" endpinid="Ground-25-Gnd" pointList="-208,28,-224,28,-224,44" />
+<item itemtype="Connector" uid="Connector-56" startpinid="Push-26-pinP0" endpinid="Ground-25-Gnd" pointList="-220,40,-220,44,-224,44" />
 
 <item itemtype="Connector" uid="Connector-61" startpinid="Fixed Voltage-27-outnod" endpinid="Resistor-29-lPin" pointList="-392,76,-348,76" />
 
 <item itemtype="Connector" uid="Connector-62" startpinid="Resistor-29-rPin" endpinid="Node-30-1" pointList="-316,76,-152,76,-152,28" />
 
-<item itemtype="Connector" uid="Connector-63" startpinid="Push-26-switch0pinN" endpinid="Node-30-0" pointList="-176,28,-152,28" />
+<item itemtype="Connector" uid="Connector-63" startpinid="Push-26-switch0pinN" endpinid="Node-30-0" pointList="-188,40,-152,40,-152,28" />
 
 <item itemtype="Connector" uid="Connector-64" startpinid="Node-30-2" endpinid="mega8-4-PORTC6" pointList="-152,28,-112,28" />
+
+<item itemtype="Connector" uid="Connector-71" startpinid="Node-12-1" endpinid="mega8-4-PORTB0" pointList="-136,108,-136,-76,-112,-76" />
+
+<item itemtype="Connector" uid="Connector-76" startpinid="mega8-4-PORTC3" endpinid="Push-21-pinP0" pointList="-64,12,-48,12,-48,128,-24,128" />
 
 </circuit>
