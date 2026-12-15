@@ -1,16 +1,17 @@
 #include "control.h"
 #include "ds18b20.h"
+#include "pid.h"
 #include <avr/io.h>
 
 #define PWM_TOP_VALUE       3904
 #define EEPROM_MAGIC        0x5AA5
 
 static const ProfileConfig profiles[PROFILE_COUNT]={
-    {"06L", 785, 200, 950, 980, 60,  30},
-    {"20L", 785, 200, 950, 980, 100, 30},
-    {"YST", 300, 200, 360, 380, 15,  40},
-    {"MAS", 640, 200, 670, 690, 40,  30},
-    {"CAL", 1000, 1000, 1000, 1060, 60, 0}
+    {"06L", 785,  200,  950,  980,  60,  30, 20, 1, 40},
+    {"20L", 785,  200,  950,  980,  100, 30, 20, 1, 40},
+    {"YST", 300,  200,  360,  380,  15,  40, 10, 1, 80},
+    {"MAS", 640,  200,  670,  690,  40,  30, 15, 1, 70},
+    {"CAL", 1000, 1000, 1000, 1060, 60,  0,  0,  0, 0}
 };
 
 typedef struct{
@@ -22,6 +23,8 @@ typedef struct{
 static EepromSettings EEMEM ee_settings;
 
 static SystemStatus sys;
+
+static PidController heater_pid; 
 
 static void apply_heater_power(uint8_t persent){
     if(persent > 100)   persent = 100;
@@ -113,6 +116,8 @@ void control_next_profile(void){
 }
 
 void control_start_stop(void){
+    const ProfileConfig *cfg = &profiles[sys.profile];
+    pid_reset(&heater_pid, cfg->kp, cfg->ki, cfg->kd);
     if(sys.state == STATE_ALARM){
         sys.error = ERR_NONE;
         sys.state = STATE_IDLE;
@@ -184,6 +189,9 @@ void control_tick(void){
             }
 
             case STATE_WORK: {
+                uint8_t pwr = pid_compute(&heater_pid, sys.target_temp, sys.current_temp, cfg->max_power);
+                apply_heater_power(pwr);
+                /*
                 int16_t diff = sys.target_temp - sys.current_temp;
                 if (diff <= 0) {
                     apply_heater_power(0);
@@ -195,6 +203,7 @@ void control_tick(void){
                     }
                     apply_heater_power((uint8_t)calc_power);
                 }
+                */
                 break;
             }
     }

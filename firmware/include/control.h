@@ -37,6 +37,9 @@ typedef struct{
     int16_t     max_alarm_temp;
     uint8_t     max_power;
     int16_t     approach_delta;
+    int16_t     kp;
+    int16_t     ki;
+    int16_t     kd;
 }ProfileConfig;
 
 typedef struct{
