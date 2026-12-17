@@ -104,7 +104,10 @@ void lcd_render_status(const SystemStatus *st){
         case STATE_WORK:    lcd_print("WORK "); break;
         case STATE_ALARM:
             lcd_set_cursor(1, 0);
-            if(st->error == ERR_SENSOR_LOST)    lcd_print("ERR:SENS ");
+            if(st->error == ERR_SENSOR_LOST)        lcd_print("ERR:SENS ");
+            else if(st->error == ERR_LOW_VOLTAGE)   lcd_print("ERR:PWR  ");
+            else if(st->error == ERR_SENSOR_CRC)    lcd_print("ERR:CRC  ");
+            else if(st->error == ERR_WATCHDOG)      lcd_print("ERR:WDT  ");
             else lcd_print("ERR:OVER ");
             break;
     }

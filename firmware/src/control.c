@@ -1,17 +1,18 @@
 #include "control.h"
 #include "ds18b20.h"
 #include "pid.h"
+#include "power_mon.h"
 #include <avr/io.h>
 
 #define PWM_TOP_VALUE       3904
 #define EEPROM_MAGIC        0x5AA5
 
 static const ProfileConfig profiles[PROFILE_COUNT]={
-    {"06L", 785,  200,  950,  980,  60,  30, 20, 1, 40},
-    {"20L", 785,  200,  950,  980,  100, 30, 20, 1, 40},
-    {"YST", 300,  200,  360,  380,  15,  40, 10, 1, 80},
-    {"MAS", 640,  200,  670,  690,  40,  30, 15, 1, 70},
-    {"CAL", 1000, 1000, 1000, 1060, 60,  0,  0,  0, 0}
+    {"06L", 785,  200,  950,  980,  60,  300, 20, 1, 40},
+    {"20L", 785,  200,  950,  980,  100, 300, 20, 1, 40},
+    {"YST", 300,  200,  360,  380,  15,  150, 10, 1, 80},
+    {"MAS", 640,  200,  670,  690,  40,  250, 15, 1, 70},
+    {"CAL", 1000, 1000, 1000, 1060, 60,  0,   0,  0, 0}
 };
 
 typedef struct{
@@ -82,6 +83,10 @@ void control_update_temp(int16_t raw_temp){
     }
 }
 
+void control_update_vcc(uint16_t vcc_mv){
+    sys.vcc_mv = vcc_mv;
+}
+
 void control_calibrate_boiling(void){
     if(sys.current_temp > DS18B20_ERR_CRC){
         int16_t raw_temp = sys.current_temp - sys.temp_offset;
@@ -141,6 +146,10 @@ void control_start_stop(void){
 void control_tick(void){
     static uint8_t err_cnt = 0;
     const ProfileConfig *cfg = &profiles[sys.profile];
+    if(sys.vcc_mv > 0 && sys.vcc_mv < VCC_MIN_SAFE_MV){
+        sys.state = STATE_ALARM;
+        sys.error = ERR_LOW_VOLTAGE;
+    }
     if(sys.state == STATE_HEATUP || sys.state == STATE_WORK){
         if(sys.current_temp == DS18B20_ERR_NO_DEV){
             err_cnt++;
@@ -208,6 +217,12 @@ void control_tick(void){
             }
     }
 
+}
+
+void control_report_wdt_reset(void){
+    sys.error = ERR_WATCHDOG;
+    sys.state = STATE_ALARM;
+    apply_heater_power(0);
 }
 
 const SystemStatus *control_get_status(void){

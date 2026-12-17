@@ -26,7 +26,9 @@ typedef enum{
     ERR_NONE = 0,
     ERR_SENSOR_LOST,
     ERR_SENSOR_CRC,
-    ERR_OVERHEAT
+    ERR_OVERHEAT,
+    ERR_WATCHDOG,
+    ERR_LOW_VOLTAGE
 }ErrorCode;
 
 typedef struct{
@@ -50,6 +52,7 @@ typedef struct{
     int16_t     target_temp;
     int16_t     temp_offset;
     uint8_t     power_pct;
+    uint16_t    vcc_mv;
 }SystemStatus;
 
 
@@ -58,10 +61,12 @@ void control_init(void);
 void control_tick(void);
 
 void control_update_temp(int16_t temp_deci);
+void control_update_vcc(uint16_t vcc_mv);
 void control_calibrate_boiling(void);
 void control_set_target_temp(int16_t temp_deci);
 void control_next_profile(void);
 void control_start_stop(void);
+void control_report_wdt_reset(void);
 
 const SystemStatus *control_get_status(void);
 const ProfileConfig *control_get_active_profile(void);
